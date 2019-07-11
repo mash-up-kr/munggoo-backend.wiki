@@ -102,18 +102,27 @@ GET /v1/devices/{device-id}/files/{file-id}/highlights
 [Response: 200, OK]
 [
     {
+       "id": 1,
         "startIndex": 10,
         "endIndex": 20,
         "content": "안녕",
         "isImportant": 1
     },
     {
+       "id": 2,
         "startIndex": 50,
         "endIndex": 60,
         "content": "반가워",
         "isImportant": 0
     }
 ]
+
+[Response: 404, NOT_FOUND]
+{
+       "code": 404,
+       "msg": "Highlight Does Not Exist.",
+       "timestamp": "2019-07-11T17:44:45.349"
+}
 ```
 
 ### 단일 파일 하이라이트 추가하기
@@ -168,6 +177,15 @@ DELETE /v1/devices/{device-id}/files/{file-id}/highlights/{highlight-id}
 
 [Response: 200, OK]
 
+{
+    "id": 1,
+    "fileId": 1,
+    "startIndex": 10,
+    "endIndex": 20,
+    "content": "안녕",
+    "type": "WORD",
+    "isImportant": 1
+}
 ```
 
 ### 단일 파일 퀴즈 조회하기
