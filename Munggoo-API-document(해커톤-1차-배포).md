@@ -152,7 +152,7 @@ Content-Type: application/json
 
 ```
 
-### 단일 파일 삭제하기
+### 단일 파일 삭제하기 --> 해당 API는 1차 배포에서 삭제
 ```
 [Request]
 DELETE /v1/devices/{device-id}/files/{file-id}
