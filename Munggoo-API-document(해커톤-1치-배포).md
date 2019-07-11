@@ -1,0 +1,221 @@
+# Munggoo API Document
+
+## HOST
+
+[https://13.124.132.184:8080/](https://13.124.132.184:8080/)
+
+## API
+
+name | method | uri
+--- | --- | ---
+[디바이스 추가히기](#디바이스-추가하기) | `POST` | /v1/devices
+[모든 파일 목록 조회하기](#모든-파일-조회하기) | `GET` | /v1/devices/{device_id}/files
+[새 파일 추가하기](#새-파일-추가하기) | `POST` | /v1/devices/{device_id}/files
+[모든 파일 삭제하기](#모든-파일-삭제하기) | `DELETE` | /v1/devices/{device_id}/files
+[단일 파일 하이라이트 조회하기](#단일-파일-하이라이트-조회하기) | `GET` | /v1/devices/{device_id}/files/{file_id}/highlights
+[단일 파일 하이라이트 추가하기](#단일-파일-하이라이트-추가하기) | `POST` | /v1/devices/{device_id}/files/{file_id}/highlights
+[단일 파일 삭제하기](#단일-파일-삭제하기) | `DELETE` | /v1/devices/{device_id}/files/{file_id}
+[단일 파일 퀴즈 조회하기](#단일-파일-퀴즈-조회하기) | `GET` | /v1/devices/{device_id}/files/{file_id}/quiz
+[단일 파일 퀴즈 조회하기 재시험](#단일-파일-퀴즈-조회하기-재시험) | `GET` | /v1/devices/{device_id}/files/{file_id}/quiz/re
+[단일 파일 퀴즈 결과 제출하기](#단일-파일-퀴즈-결과-제출하기) | `POST` | /v1/devices/{device_id}/files/{file_id}/quiz
+
+### 디바이스 추가하기
+```
+[Request]
+POST /v1/devices
+Accept: application/json
+Content-Type: application/json
+
+{
+    "deviceKey": "qwer1234"
+}
+
+[Response: 200, OK]
+{
+    "id": 123,
+    "deviceKey": "qwer1234",
+    "createdAt": "2019-06-30T14:01:32.967Z"
+}
+
+[Response: 409, CONFLICT]
+{
+    "code": 409,
+    "msg": "Duplicated Device.",
+    "timestamp": "2019-07-11T17:44:45.349"
+}
+```
+
+### 모든 파일 목록 조회하기
+```
+[Request]
+GET /v1/devices/{device_id}/files
+
+[Response: 200, OK]
+[
+    {
+        "id": 1,
+        "name": "파일이름입니다1"
+    },
+    {
+        "id": 2,
+        "name": "파일이름입니다2"
+    }    
+]
+```
+
+### 새 파일 추가하기
+```
+[Request]
+POST /v1/devices/{device_id}/files
+Accept: application/json
+Content-Type: application/json
+
+{
+    "name": "파일이름입니다"
+}
+
+[Response: 200, OK]
+{
+    "id" : 1,
+    "name": "파일이름입니다"
+}
+```
+
+### 모든 파일 삭제하기
+```
+[Request]
+DELETE /v1/devices/{device_id}/files
+
+[Response: 200, OK]
+
+```
+
+### 단일 파일 하이라이트 조회하기
+```
+[Request]
+GET /v1/devices/{device_id}/files/{file_id}/highlights
+
+[Response: 200, OK]
+[
+    {
+        "startIndex": 10,
+        "endIndex": 20,
+        "content": "안녕",
+        "isImportant": 1
+    },
+    {
+        "startIndex": 50,
+        "endIndex": 60,
+        "content": "반가워",
+        "isImportant": 0
+    }
+]
+```
+
+### 단일 파일 하이라이트 추가하기
+```
+[Request]
+POST /v1/devices/{device_id}/files/{file_id}/highlights
+Accept: application/json
+Content-Type: application/json
+
+[
+    {
+        "startIndex": 10,
+        "endIndex": 20,
+        "content": "안녕",
+        "isImportant": 1
+    },
+    {
+        "startIndex": 50,
+        "endIndex": 60,
+        "content": "반가워",
+        "isImportant": 0
+    }
+]
+
+[Response: 200, OK]
+
+```
+
+### 단일 파일 삭제하기
+```
+[Request]
+DELETE /v1/devices/{device_id}/files/{file_id}
+
+[Response: 200, OK]
+
+```
+
+### 단일 파일 퀴즈 조회하기
+```
+[Request]
+GET /v1/devices/{device_id}/files/{file_id}/quiz
+
+[Response: 200, OK]
+[
+    {
+        "startIndex": 10,
+        "endIndex": 20
+    },
+    {
+        "startIndex": 50,
+        "endIndex": 60
+    }
+]
+```
+
+### 단일 파일 퀴즈 조회하기 재시험
+```
+[Request]
+GET /v1/devices/{device_id}/files/{file_id}/quiz/re
+
+[Response: 200, OK]
+[
+    {
+        "startIndex": 10,
+        "endIndex": 20
+    },
+    {
+        "startIndex": 50,
+        "endIndex": 60
+    }
+]
+```
+
+### 단일 파일 퀴즈 결과 제출하기
+```
+[Request]
+POST /v1/devices/{device_id}/files/{file_id}/quiz
+Accept: application/json
+Content-Type: application/json
+
+[
+    {
+        "userAnswer": "안녕"
+    },
+    {
+        "userAnswer": "몰라"
+    }
+]
+
+[Response: 200, OK]
+
+{
+    "score": 1,
+    "perfect_score": 2, 
+    "result":
+        [
+            {
+                "userAnswer": "안녕",
+                "realAnswer": "안녕",
+                "mark": 1
+            },
+            {
+                "userAnswer": "몰라",
+                "realAnswer": "반가워",
+                "mark": 0
+            } 
+        ]
+}
+```
