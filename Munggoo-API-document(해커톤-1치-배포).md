@@ -61,6 +61,13 @@ GET /v1/devices/{device-id}/files
         "name": "파일이름입니다2"
     }    
 ]
+
+[Response: 404, NOT_FOUND]
+{
+    "code": 404,
+    "msg": "File Does Not Exist.",
+    "timestamp": "2019-07-11T17:44:45.349"
+}
 ```
 
 ### 새 파일 추가하기
@@ -83,12 +90,12 @@ Content-Type: application/json
 [Response: 409, CONFLICT]
 {
     "code": 409,
-    "msg": "Duplicated Device.",
+    "msg": "Duplicated File Name.",
     "timestamp": "2019-07-11T17:44:45.349"
 }
 ```
 
-### 모든 파일 삭제하기
+### 모든 파일 삭제하기 --> 해당 API는 1차 배포에서 삭제
 ```
 [Request]
 DELETE /v1/devices/{device-id}/files
