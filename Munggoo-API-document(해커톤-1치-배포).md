@@ -9,7 +9,7 @@
 name | method | uri
 --- | --- | ---
 [디바이스 추가히기](#디바이스-추가하기) | `POST` | /v1/devices
-[모든 파일 목록 조회하기](#모든-파일-조회하기) | `GET` | /v1/devices/{device_id}/files
+[모든 파일 목록 조회하기](#모든-파일-목록-조회하기) | `GET` | /v1/devices/{device_id}/files
 [새 파일 추가하기](#새-파일-추가하기) | `POST` | /v1/devices/{device_id}/files
 [모든 파일 삭제하기](#모든-파일-삭제하기) | `DELETE` | /v1/devices/{device_id}/files
 [단일 파일 하이라이트 조회하기](#단일-파일-하이라이트-조회하기) | `GET` | /v1/devices/{device_id}/files/{file_id}/highlights
