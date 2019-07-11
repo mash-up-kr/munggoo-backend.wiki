@@ -143,13 +143,32 @@ Content-Type: application/json
     {
         "startIndex": 50,
         "endIndex": 60,
-        "content": "반가워",
+        "content": "반가워 정말로 진짜야",
         "isImportant": 0
     }
 ]
 
 [Response: 200, OK]
-
+[
+    {
+        "id": 1,
+        "fileId": 1,
+        "startIndex": 10,
+        "endIndex": 20,
+        "content": "안녕",
+        "type": "WORD",
+        "isImportant": 1
+    },
+    {
+        "id": 2,
+        "fileId": 1,
+        "startIndex": 50,
+        "endIndex": 60,
+        "content": "반가워 정말로 진짜야",
+        "type": "SENTENCE",
+        "isImportant": 0
+    }
+]
 ```
 
 ### 단일 파일 삭제하기 --> 해당 API는 1차 배포에서 삭제
