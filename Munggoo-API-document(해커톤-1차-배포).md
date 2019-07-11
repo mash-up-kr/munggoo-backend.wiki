@@ -102,14 +102,14 @@ GET /v1/devices/{device-id}/files/{file-id}/highlights
 [Response: 200, OK]
 [
     {
-       "id": 1,
+        "id": 1,
         "startIndex": 10,
         "endIndex": 20,
         "content": "안녕",
         "isImportant": true
     },
     {
-       "id": 2,
+        "id": 2,
         "startIndex": 50,
         "endIndex": 60,
         "content": "반가워",
