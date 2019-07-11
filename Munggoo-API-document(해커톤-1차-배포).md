@@ -11,9 +11,9 @@ name | method | uri
 [디바이스 추가히기](#디바이스-추가하기) | `POST` | /v1/devices
 [모든 파일 목록 조회하기](#모든-파일-목록-조회하기) | `GET` | /v1/devices/{device_id}/files
 [새 파일 추가하기](#새-파일-추가하기) | `POST` | /v1/devices/{device_id}/files
-[단일 파일 하이라이트 조회하기](#단일-파일-하이라이트-조회하기) | `GET` | /v1/devices/{device_id}/files/{file_id}/highlights
+[단일 파일 모든 하이라이트 조회하기](#단일-파일-모든-하이라이트-조회하기) | `GET` | /v1/devices/{device_id}/files/{file_id}/highlights
 [단일 파일 하이라이트 추가하기](#단일-파일-하이라이트-추가하기) | `POST` | /v1/devices/{device_id}/files/{file_id}/highlights
-[단일 파일 하이라이트 삭제하기](#단일-파일-하이라이트-삭제하기) | `DELETE` | /v1/devices/{device_id}/files/{file_id}/highlights/{highlight-id}
+[단일 파일 단일 하이라이트 삭제하기](#단일-파일-단일-하이라이트-삭제하기) | `DELETE` | /v1/devices/{device_id}/files/{file_id}/highlights/{highlight-id}
 [단일 파일 퀴즈 조회하기](#단일-파일-퀴즈-조회하기) | `GET` | /v1/devices/{device_id}/files/{file_id}/quiz
 [단일 파일 퀴즈 조회하기 재시험](#단일-파일-퀴즈-조회하기-재시험) | `GET` | /v1/devices/{device_id}/files/{file_id}/quiz/re
 [단일 파일 퀴즈 결과 제출하기](#단일-파일-퀴즈-결과-제출하기) | `POST` | /v1/devices/{device_id}/files/{file_id}/quiz
@@ -94,7 +94,7 @@ Content-Type: application/json
 }
 ```
 
-### 단일 파일 하이라이트 조회하기
+### 단일 파일 모든 하이라이트 조회하기
 ```
 [Request]
 GET /v1/devices/{device-id}/files/{file-id}/highlights
@@ -170,7 +170,7 @@ Content-Type: application/json
 ]
 ```
 
-### 단일 파일 하이라이트 삭제하기
+### 단일 파일 단일 하이라이트 삭제하기
 ```
 [Request]
 DELETE /v1/devices/{device-id}/files/{file-id}/highlights/{highlight-id}
