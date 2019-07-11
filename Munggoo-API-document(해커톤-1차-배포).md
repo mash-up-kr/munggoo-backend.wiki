@@ -168,6 +168,13 @@ Content-Type: application/json
         "isImportant": 0
     }
 ]
+
+[Response: 400, BAD_REQUEST]
+{
+    "code": 400,
+    "msg": "Request Body Is Empty.",
+    "timestamp": "2019-07-11T17:44:45.349"
+}
 ```
 
 ### 단일 파일 단일 하이라이트 삭제하기
