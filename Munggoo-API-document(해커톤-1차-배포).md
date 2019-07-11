@@ -106,14 +106,14 @@ GET /v1/devices/{device-id}/files/{file-id}/highlights
         "startIndex": 10,
         "endIndex": 20,
         "content": "안녕",
-        "isImportant": 1
+        "isImportant": true
     },
     {
        "id": 2,
         "startIndex": 50,
         "endIndex": 60,
         "content": "반가워",
-        "isImportant": 0
+        "isImportant": false
     }
 ]
 
