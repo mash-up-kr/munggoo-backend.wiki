@@ -156,7 +156,7 @@ Content-Type: application/json
         "endIndex": 20,
         "content": "안녕",
         "type": "WORD",
-        "isImportant": 1
+        "isImportant": true
     },
     {
         "id": 2,
@@ -165,7 +165,7 @@ Content-Type: application/json
         "endIndex": 60,
         "content": "반가워 정말로 진짜야",
         "type": "SENTENCE",
-        "isImportant": 0
+        "isImportant": false
     }
 ]
 
