@@ -48,7 +48,7 @@ Content-Type: application/json
 ### 모든 파일 목록 조회하기
 ```
 [Request]
-GET /v1/devices/{device_id}/files
+GET /v1/devices/{device-id}/files
 
 [Response: 200, OK]
 [
@@ -66,7 +66,7 @@ GET /v1/devices/{device_id}/files
 ### 새 파일 추가하기
 ```
 [Request]
-POST /v1/devices/{device_id}/files
+POST /v1/devices/{device-id}/files
 Accept: application/json
 Content-Type: application/json
 
@@ -79,12 +79,19 @@ Content-Type: application/json
     "id" : 1,
     "name": "파일이름입니다"
 }
+
+[Response: 409, CONFLICT]
+{
+    "code": 409,
+    "msg": "Duplicated Device.",
+    "timestamp": "2019-07-11T17:44:45.349"
+}
 ```
 
 ### 모든 파일 삭제하기
 ```
 [Request]
-DELETE /v1/devices/{device_id}/files
+DELETE /v1/devices/{device-id}/files
 
 [Response: 200, OK]
 
@@ -93,7 +100,7 @@ DELETE /v1/devices/{device_id}/files
 ### 단일 파일 하이라이트 조회하기
 ```
 [Request]
-GET /v1/devices/{device_id}/files/{file_id}/highlights
+GET /v1/devices/{device-id}/files/{file-id}/highlights
 
 [Response: 200, OK]
 [
@@ -115,7 +122,7 @@ GET /v1/devices/{device_id}/files/{file_id}/highlights
 ### 단일 파일 하이라이트 추가하기
 ```
 [Request]
-POST /v1/devices/{device_id}/files/{file_id}/highlights
+POST /v1/devices/{device-id}/files/{file-id}/highlights
 Accept: application/json
 Content-Type: application/json
 
@@ -141,7 +148,7 @@ Content-Type: application/json
 ### 단일 파일 삭제하기
 ```
 [Request]
-DELETE /v1/devices/{device_id}/files/{file_id}
+DELETE /v1/devices/{device-id}/files/{file-id}
 
 [Response: 200, OK]
 
@@ -150,7 +157,7 @@ DELETE /v1/devices/{device_id}/files/{file_id}
 ### 단일 파일 퀴즈 조회하기
 ```
 [Request]
-GET /v1/devices/{device_id}/files/{file_id}/quiz
+GET /v1/devices/{device-id}/files/{file-id}/quiz
 
 [Response: 200, OK]
 [
@@ -168,7 +175,7 @@ GET /v1/devices/{device_id}/files/{file_id}/quiz
 ### 단일 파일 퀴즈 조회하기 재시험
 ```
 [Request]
-GET /v1/devices/{device_id}/files/{file_id}/quiz/re
+GET /v1/devices/{device-id}/files/{file-id}/quiz/re
 
 [Response: 200, OK]
 [
@@ -186,7 +193,7 @@ GET /v1/devices/{device_id}/files/{file_id}/quiz/re
 ### 단일 파일 퀴즈 결과 제출하기
 ```
 [Request]
-POST /v1/devices/{device_id}/files/{file_id}/quiz
+POST /v1/devices/{device-id}/files/{file-id}/quiz
 Accept: application/json
 Content-Type: application/json
 
