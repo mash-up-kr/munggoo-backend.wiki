@@ -119,9 +119,9 @@ GET /v1/devices/{device-id}/files/{file-id}/highlights
 
 [Response: 404, NOT_FOUND]
 {
-       "code": 404,
-       "msg": "Highlight Does Not Exist.",
-       "timestamp": "2019-07-11T17:44:45.349"
+    "code": 404,
+    "msg": "Highlight Does Not Exist.",
+    "timestamp": "2019-07-11T17:44:45.349"
 }
 ```
 
@@ -183,7 +183,6 @@ Content-Type: application/json
 DELETE /v1/devices/{device-id}/files/{file-id}/highlights/{highlight-id}
 
 [Response: 200, OK]
-
 {
     "id": 1,
     "fileId": 1,
