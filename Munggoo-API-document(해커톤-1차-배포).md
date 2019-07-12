@@ -257,7 +257,7 @@ Content-Type: application/json
 
 {
     "score": 1,
-    "perfect_score": 2, 
+    "perfectScore": 2, 
     "result":
         [
             {
