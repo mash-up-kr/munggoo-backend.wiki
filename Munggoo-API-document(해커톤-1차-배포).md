@@ -191,7 +191,14 @@ DELETE /v1/devices/{device-id}/files/{file-id}/highlights/{highlight-id}
     "endIndex": 20,
     "content": "안녕",
     "type": "WORD",
-    "isImportant": 1
+    "isImportant": true
+}
+
+[Response: 404, NOT_FOUND]
+{
+    "code": 404,
+    "msg": "Highlight Does Not Exist.",
+    "timestamp": "2019-07-11T17:44:45.349"
 }
 ```
 
