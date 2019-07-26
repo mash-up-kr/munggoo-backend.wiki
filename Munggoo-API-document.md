@@ -234,7 +234,7 @@ GET /v1/devices/{deviceId}/files/{fileId}/quiz
 
 [Response: 200, OK]
 {
-    "quizs": [
+    "quizzes": [
         {
             "startIndex": 10,
             "endIndex": 20
@@ -254,7 +254,7 @@ GET /v1/devices/{deviceId}/files/{fileId}/quiz/re
 
 [Response: 200, OK]
 {
-    "quizs": [
+    "quizzes": [
         {
             "startIndex": 10,
             "endIndex": 20
