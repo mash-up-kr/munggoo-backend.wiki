@@ -8,15 +8,16 @@
 
 name | method | uri
 --- | --- | ---
-[디바이스 추가히기](#디바이스-추가하기) | `POST` | /v1/devices
-[모든 파일 목록 조회하기](#모든-파일-목록-조회하기) | `GET` | /v1/devices/{device_id}/files
-[새 파일 추가하기](#새-파일-추가하기) | `POST` | /v1/devices/{device_id}/files
-[단일 파일 모든 하이라이트 조회하기](#단일-파일-모든-하이라이트-조회하기) | `GET` | /v1/devices/{device_id}/files/{file_id}/highlights
-[단일 파일 하이라이트 추가하기](#단일-파일-하이라이트-추가하기) | `POST` | /v1/devices/{device_id}/files/{file_id}/highlights
-[단일 파일 단일 하이라이트 삭제하기](#단일-파일-단일-하이라이트-삭제하기) | `DELETE` | /v1/devices/{device_id}/files/{file_id}/highlights/{highlight-id}
-[단일 파일 퀴즈 조회하기](#단일-파일-퀴즈-조회하기) | `GET` | /v1/devices/{device_id}/files/{file_id}/quiz
-[단일 파일 퀴즈 조회하기 재시험](#단일-파일-퀴즈-조회하기-재시험) | `GET` | /v1/devices/{device_id}/files/{file_id}/quiz/re
-[단일 파일 퀴즈 결과 제출하기](#단일-파일-퀴즈-결과-제출하기) | `POST` | /v1/devices/{device_id}/files/{file_id}/quiz
+[디바이스 추가하기](#디바이스-추가하기) | `POST` | /v1/devices
+[디바이스 조회하기](#디바이스-조회하기) | `GET` | /v1/devices/{deviceKey}
+[모든 파일 목록 조회하기](#모든-파일-목록-조회하기) | `GET` | /v1/devices/{deviceId}/files
+[새 파일 추가하기](#새-파일-추가하기) | `POST` | /v1/devices/{deviceId}/files
+[단일 파일 모든 하이라이트 조회하기](#단일-파일-모든-하이라이트-조회하기) | `GET` | /v1/devices/{deviceId}/files/{fileId}/highlights
+[단일 파일 하이라이트 추가하기](#단일-파일-하이라이트-추가하기) | `POST` | /v1/devices/{deviceId}/files/{fileId}/highlights
+[단일 파일 단일 하이라이트 삭제하기](#단일-파일-단일-하이라이트-삭제하기) | `DELETE` | /v1/devices/{deviceId}/files/{fileId}/highlights/{highlightId}
+[단일 파일 퀴즈 조회하기](#단일-파일-퀴즈-조회하기) | `GET` | /v1/devices/{deviceId}/files/{fileId}/quiz
+[단일 파일 퀴즈 조회하기 재시험](#단일-파일-퀴즈-조회하기-재시험) | `GET` | /v1/devices/{deviceId}/files/{fileId}/quiz/re
+[단일 파일 퀴즈 결과 제출하기](#단일-파일-퀴즈-결과-제출하기) | `POST` | /v1/devices/{deviceId}/files/{fileId}/quiz
 
 ### 디바이스 추가하기
 ```
@@ -44,22 +45,42 @@ Content-Type: application/json
 }
 ```
 
+### 디바이스 조회하기
+```
+[Request]
+GET /v1/devices/{deviceKey}
+
+[Response: 200, OK]
+{
+    "id": 1
+}
+
+[Response: 404, NOT_FOUND]
+{
+    "code": 404,
+    "msg": "Device Does Not Exist.",
+    "timestamp": "2019-07-11T17:44:45.349"
+}
+```
+
 ### 모든 파일 목록 조회하기
 ```
 [Request]
-GET /v1/devices/{device-id}/files
+GET /v1/devices/{deviceId}/files
 
 [Response: 200, OK]
-[
-    {
-        "id": 1,
-        "name": "파일이름입니다1"
-    },
-    {
-        "id": 2,
-        "name": "파일이름입니다2"
-    }    
-]
+{
+    "files": [
+        {
+            "id": 1,
+            "name": "파일이름입니다1"
+        },
+        {
+            "id": 2,
+            "name": "파일이름입니다2"
+        }    
+    ]
+}
 
 [Response: 404, NOT_FOUND]
 {
@@ -72,7 +93,7 @@ GET /v1/devices/{device-id}/files
 ### 새 파일 추가하기
 ```
 [Request]
-POST /v1/devices/{device-id}/files
+POST /v1/devices/{deviceId}/files
 Accept: application/json
 Content-Type: application/json
 
@@ -97,25 +118,27 @@ Content-Type: application/json
 ### 단일 파일 모든 하이라이트 조회하기
 ```
 [Request]
-GET /v1/devices/{device-id}/files/{file-id}/highlights
+GET /v1/devices/{deviceId}/files/{fileId}/highlights
 
 [Response: 200, OK]
-[
-    {
-        "id": 1,
-        "startIndex": 10,
-        "endIndex": 20,
-        "content": "안녕",
-        "isImportant": true
-    },
-    {
-        "id": 2,
-        "startIndex": 50,
-        "endIndex": 60,
-        "content": "반가워",
-        "isImportant": false
-    }
-]
+{
+    "highlights": [
+        {
+            "id": 1,
+            "startIndex": 10,
+            "endIndex": 20,
+            "content": "안녕",
+            "isImportant": true
+        },
+        {
+            "id": 2,
+            "startIndex": 50,
+            "endIndex": 60,
+            "content": "반가워",
+            "isImportant": false
+        }
+    ]
+}
 
 [Response: 404, NOT_FOUND]
 {
@@ -128,46 +151,49 @@ GET /v1/devices/{device-id}/files/{file-id}/highlights
 ### 단일 파일 하이라이트 추가하기
 ```
 [Request]
-POST /v1/devices/{device-id}/files/{file-id}/highlights
+POST /v1/devices/{deviceId}/files/{fileId}/highlights
 Accept: application/json
 Content-Type: application/json
-
-[
-    {
-        "startIndex": 10,
-        "endIndex": 20,
-        "content": "안녕",
-        "isImportant": 1
-    },
-    {
-        "startIndex": 50,
-        "endIndex": 60,
-        "content": "반가워 정말로 진짜야",
-        "isImportant": 0
-    }
-]
+{
+    "highlights": [
+        {
+            "startIndex": 10,
+            "endIndex": 20,
+            "content": "안녕",
+            "isImportant": 1
+        },
+        {
+            "startIndex": 50,
+            "endIndex": 60,
+            "content": "반가워 정말로 진짜야",
+            "isImportant": 0
+        }
+    ]
+}
 
 [Response: 200, OK]
-[
-    {
-        "id": 1,
-        "fileId": 1,
-        "startIndex": 10,
-        "endIndex": 20,
-        "content": "안녕",
-        "type": "WORD",
-        "isImportant": true
-    },
-    {
-        "id": 2,
-        "fileId": 1,
-        "startIndex": 50,
-        "endIndex": 60,
-        "content": "반가워 정말로 진짜야",
-        "type": "SENTENCE",
-        "isImportant": false
-    }
-]
+{
+    "highlights": [
+        {
+            "id": 1,
+            "fileId": 1,
+            "startIndex": 10,
+            "endIndex": 20,
+            "content": "안녕",
+            "type": "WORD",
+            "isImportant": true
+        },
+        {
+            "id": 2,
+            "fileId": 1,
+            "startIndex": 50,
+            "endIndex": 60,
+            "content": "반가워 정말로 진짜야",
+            "type": "SENTENCE",
+            "isImportant": false
+        }
+    ]
+}
 
 [Response: 400, BAD_REQUEST]
 {
@@ -180,7 +206,7 @@ Content-Type: application/json
 ### 단일 파일 단일 하이라이트 삭제하기
 ```
 [Request]
-DELETE /v1/devices/{device-id}/files/{file-id}/highlights/{highlight-id}
+DELETE /v1/devices/{deviceId}/files/{fileId}/highlights/{highlightId}
 
 [Response: 200, OK]
 {
@@ -204,61 +230,67 @@ DELETE /v1/devices/{device-id}/files/{file-id}/highlights/{highlight-id}
 ### 단일 파일 퀴즈 조회하기
 ```
 [Request]
-GET /v1/devices/{device-id}/files/{file-id}/quiz
+GET /v1/devices/{deviceId}/files/{fileId}/quiz
 
 [Response: 200, OK]
-[
-    {
-        "startIndex": 10,
-        "endIndex": 20
-    },
-    {
-        "startIndex": 50,
-        "endIndex": 60
-    }
-]
+{
+    "quizs": [
+        {
+            "startIndex": 10,
+            "endIndex": 20
+        },
+        {
+            "startIndex": 50,
+            "endIndex": 60
+        }
+    ]
+}
 ```
 
 ### 단일 파일 퀴즈 조회하기 재시험
 ```
 [Request]
-GET /v1/devices/{device-id}/files/{file-id}/quiz/re
+GET /v1/devices/{deviceId}/files/{fileId}/quiz/re
 
 [Response: 200, OK]
-[
-    {
-        "startIndex": 10,
-        "endIndex": 20
-    },
-    {
-        "startIndex": 50,
-        "endIndex": 60
-    }
-]
+{
+    "quizs": [
+        {
+            "startIndex": 10,
+            "endIndex": 20
+        },
+        {
+            "startIndex": 50,
+            "endIndex": 60
+        }
+    ]
+}
 ```
 
 ### 단일 파일 퀴즈 결과 제출하기
 ```
 [Request]
-POST /v1/devices/{device-id}/files/{file-id}/quiz
+POST /v1/devices/{deviceId}/files/{fileId}/quiz
 Accept: application/json
 Content-Type: application/json
 
-[
-    {
-        "userAnswer": "안녕"
-    },
-    {
-        "userAnswer": "몰라"
-    }
-]
+{
+    "answers": [
+        {
+            "userAnswer": "안녕"
+        },
+        {
+            "userAnswer": "몰라"
+        }
+    ]
+}
 
 [Response: 200, OK]
 
 {
     "score": 1,
     "perfectScore": 2, 
-    "result":
+    "results":
         [
             {
                 "userAnswer": "안녕",
