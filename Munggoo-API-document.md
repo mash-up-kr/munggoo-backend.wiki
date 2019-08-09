@@ -13,7 +13,7 @@ name | method | uri
 [모든 파일 목록 조회하기](#모든-파일-목록-조회하기) | `GET` | /v1/devices/{deviceId}/files
 [새 파일 추가하기](#새-파일-추가하기) | `POST` | /v1/devices/{deviceId}/files
 [단일 파일 모든 하이라이트 조회하기](#단일-파일-모든-하이라이트-조회하기) | `GET` | /v1/devices/{deviceId}/files/{fileId}/highlights
-[단일 파일 하이라이트 추가하기](#단일-파일-하이라이트-추가하기) | `POST` | /v1/devices/{deviceId}/files/{fileId}/highlights]
+[단일 파일 하이라이트 추가하기](#단일-파일-하이라이트-추가하기) | `POST` | /v1/devices/{deviceId}/files/{fileId}/highlights
 [단일 파일 퀴즈 조회하기](#단일-파일-퀴즈-조회하기) | `GET` | /v1/devices/{deviceId}/files/{fileId}/quiz
 [단일 파일 퀴즈 조회하기 재시험](#단일-파일-퀴즈-조회하기-재시험) | `GET` | /v1/devices/{deviceId}/files/{fileId}/quiz/re
 [단일 파일 퀴즈 결과 제출하기](#단일-파일-퀴즈-결과-제출하기) | `POST` | /v1/devices/{deviceId}/files/{fileId}/quiz
