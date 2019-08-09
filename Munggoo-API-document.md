@@ -265,7 +265,7 @@ Content-Type: application/json
 {
     "score": 1,
     "perfectScore": 2, 
-    "results":
+    "result":
         [
             {
                 "userAnswer": "안녕",
