@@ -159,13 +159,13 @@ Content-Type: application/json
             "startIndex": 10,
             "endIndex": 20,
             "content": "안녕",
-            "isImportant": 1
+            "isImportant": true
         },
         {
             "startIndex": 50,
             "endIndex": 60,
             "content": "반가워 정말로 진짜야",
-            "isImportant": 0
+            "isImportant": false
         }
     ]
 }
