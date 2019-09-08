@@ -8,6 +8,7 @@
 
 name | method | uri
 --- | --- | ---
+[최신 버전 조회하기](#최신-버전-조회하기) | `GET` | /version
 [디바이스 추가하기](#디바이스-추가하기) | `POST` | /v1/devices
 [디바이스 조회하기](#디바이스-조회하기) | `GET` | /v1/devices/{deviceKey}
 [모든 파일 목록 조회하기](#모든-파일-목록-조회하기) | `GET` | /v1/devices/{deviceId}/files
@@ -17,6 +18,17 @@ name | method | uri
 [단일 파일 퀴즈 조회하기](#단일-파일-퀴즈-조회하기) | `GET` | /v1/devices/{deviceId}/files/{fileId}/quiz
 [단일 파일 퀴즈 조회하기 재시험](#단일-파일-퀴즈-조회하기-재시험) | `GET` | /v1/devices/{deviceId}/files/{fileId}/quiz/re
 [단일 파일 퀴즈 결과 제출하기](#단일-파일-퀴즈-결과-제출하기) | `POST` | /v1/devices/{deviceId}/files/{fileId}/quiz
+
+### 최신 버전 조회하기
+```
+[Request]
+GET /version
+
+[Response: 200, OK]
+{
+   "version": "v1"
+}
+```
 
 ### 디바이스 추가하기
 ```
