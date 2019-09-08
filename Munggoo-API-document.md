@@ -26,7 +26,8 @@ GET /version
 
 [Response: 200, OK]
 {
-   "version": "v1"
+   "version": "1.0.1",
+   "link": "link"
 }
 ```
 
